@@ -1,13 +1,13 @@
-# appneural-cli-templates
+# appneural-cli-template
 
 This package provides template management commands for the APPNEURAL CLI ecosystem.
 
 ## Commands
 
-- docs-build
-- docs-generate
-- docs-init
-- docs-open
-- docs-sync
+- template build
+- template generate
+- template init
+- template open
+- template sync
 
 Refer to the CLI help for usage details.

@@ -14,35 +14,35 @@ const AVAILABLE_TEMPLATES = [
 ];
 
 export function registerTemplateCommands(program: Command): void {
-  const templates = program.command("templates").description("APPNEURAL template catalogue");
+  const template = program.command("template").description("APPNEURAL template catalogue");
 
-  templates
+  template
     .command("list")
     .description("List APPNEURAL templates")
     .action(() =>
-      withTelemetry("templates:list", async () => {
-        await withSpinner("Loading APPNEURAL templates", async () => {
+      withTelemetry("template:list", async () => {
+        await withSpinner("Loading APPNEURAL template catalog", async () => {
           await new Promise((resolve) => setTimeout(resolve, 200));
         });
         AVAILABLE_TEMPLATES.forEach((template) => logger.info(`APPNEURAL template: ${template}`));
       })
     );
 
-  templates
+  template
     .command("sync")
     .description("Sync APPNEURAL template registry")
     .action(() =>
-      withTelemetry("templates:sync", async () => {
-        await withSpinner("Syncing APPNEURAL templates", syncTemplates);
-        logger.success("APPNEURAL templates synchronized");
+      withTelemetry("template:sync", async () => {
+        await withSpinner("Syncing APPNEURAL template registry", syncTemplates);
+        logger.success("APPNEURAL template registry synchronized");
       })
     );
 
-  templates
+  template
     .command("new <template> <project>")
     .description("Generate a project from an APPNEURAL template")
     .action((template: string, project: string) =>
-      withTelemetry("templates:new", async () => {
+      withTelemetry("template:new", async () => {
         if (!AVAILABLE_TEMPLATES.includes(template)) {
           throw new ValidationError("APPNEURAL template not found", { template });
         }
